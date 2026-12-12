@@ -13,6 +13,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 git url: 'https://github.com/MateuszKzaj/app-java-ops.git', branch: 'main'
+                bat 'if exist kod_repo rmdir /s /q kod_repo && git clone https://github.com/MateuszKzaj/app-java kod_repo'
             }
         }
 
@@ -21,7 +22,7 @@ pipeline {
                 // Tworzenie katalogu dla skompilowanych klas
                 bat 'if not exist build\\classes mkdir build\\classes'
                 // Kompilacja Main.java
-                bat '"%JAVA_HOME%\\bin\\javac" -d build\\classes Main.java'
+                bat '"%JAVA_HOME%\\bin\\javac" -d build\\classes kod_repo\\Main.java'
             }
         }
 
